@@ -40,7 +40,6 @@ def dictionary(pairs):
         {"WFItemType": 0, "WFKey": text(k), "WFValue": v} for k, v in pairs
     ]}, "WFSerializationType": "WFDictionaryFieldValue"}
 
-url = action("gettext", WFTextActionText="https://tu-instancia.workers.dev")
 secret = action("gettext", WFTextActionText="")
 assign("Pregunta", action("gettext", WFTextActionText="¿Qué necesitas?"))
 assign("Anterior", action("gettext", WFTextActionText=""))
@@ -49,8 +48,8 @@ action("repeat.count", GroupingIdentifier=group, WFControlFlowMode=0, WFRepeatCo
 instruction = action("ask", WFAskActionPrompt=text(var("Pregunta")), WFInputType="Text")
 first = action("number.random", WFRandomNumberMinimum=10000000, WFRandomNumberMaximum=99999999)
 second = action("number.random", WFRandomNumberMinimum=10000000, WFRandomNumberMaximum=99999999)
-endpoint = action("url", WFURLActionURL=text(url, "/v1/commands"))
-result = action("downloadurl", WFInput=token(endpoint), WFURL=token(endpoint), WFHTTPMethod="POST",
+request_index = len(actions)
+result = action("downloadurl", WFURL="", WFHTTPMethod="POST",
                 WFHTTPHeaders=dictionary([("Authorization", text("Bearer ", secret))]),
                 WFHTTPBodyType="JSON", WFJSONValues=dictionary([
                     ("text", text(instruction)), ("request_id", text("siri-", first, "-", second)),
@@ -72,8 +71,10 @@ action("repeat.count", GroupingIdentifier=group, WFControlFlowMode=2)
 action("speaktext", WFText="Repite la petición en una frase más concreta.")
 
 installation = [
-    dict(ActionIndex=i, ParameterKey="WFTextActionText", Category="Parameter", Text=prompt, DefaultValue="")
-    for i, prompt in enumerate(["Pega la dirección completa de Jarvis: empieza por https:// y termina en .workers.dev", "Pega la contraseña de Jarvis que guardaste como ASSISTANT_TOKEN"])
+    dict(ActionIndex=request_index, ParameterKey="WFURL", Category="Parameter",
+         Text="Pega la dirección para Siri que termina en /v1/commands", DefaultValue=""),
+    dict(ActionIndex=0, ParameterKey="WFTextActionText", Category="Parameter",
+         Text="Pega la contraseña de Jarvis (ASSISTANT_TOKEN)", DefaultValue=""),
 ]
 workflow = dict(WFWorkflowClientVersion="3030.0.4", WFWorkflowMinimumClientVersion=900,
                 WFWorkflowIcon=dict(WFWorkflowIconStartColor=4282601983, WFWorkflowIconGlyphNumber=61440),

@@ -25,11 +25,11 @@
 
 La vía corta es abrir el archivo firmado. Para reconstruirlo en el editor de Atajos usa las siguientes acciones. «Variable mágica» es la salida de una acción anterior que puedes seleccionar al tocar un campo.
 
-1. Pulsa **+**, ponle el nombre **Jarvis** y añade dos acciones **Texto**. La primera contiene la URL base de tu Worker. La segunda, tu token personal. Renombra sus salidas **Servidor** y **Token**.
+1. Pulsa **+**, ponle el nombre **Jarvis** y añade una acción **Texto** con el token personal. Renombra su salida **Token**.
 2. Con **Texto** y **Establecer variable**, asigna «¿Qué necesitas?» a **Pregunta** y texto vacío a **Anterior**.
 3. Añade **Repetir 4 veces**. Dentro añade **Solicitar entrada** de tipo Texto. Como pregunta usa la variable **Pregunta**. Renombra la salida **Instrucción**.
 4. Añade dos acciones **Número aleatorio**, cada una entre 10000000 y 99999999. Crea un **Texto** con `siri-`, la primera salida, un guion y la segunda salida. Debe quedar, por ejemplo, `siri-12345678-98765432`. Nombra la salida **Petición**.
-5. Añade la acción **URL** y coloca dentro la variable **Servidor** seguida de `/v1/commands`. Justo debajo añade **Obtener contenido de URL** y selecciona la salida de la acción **URL** como dirección. En **Mostrar más** elige método **POST**. En cabeceras agrega **Authorization** con valor **Bearer** seguido de un espacio y la variable **Token**. En **Cuerpo de la solicitud → JSON** añade tres campos de tipo Texto.
+5. Añade **Obtener contenido de URL** y pega la dirección HTTPS de tu Worker seguida de `/v1/commands` directamente en la casilla de dirección. En **Mostrar más** elige método **POST**. En cabeceras agrega **Authorization** con valor **Bearer** seguido de un espacio y la variable **Token**. En **Cuerpo de la solicitud → JSON** añade tres campos de tipo Texto.
 
    | Campo | Valor |
    |---|---|
@@ -39,5 +39,5 @@ La vía corta es abrir el archivo firmado. Para reconstruirlo en el editor de At
 
 6. Nombra la salida de la acción web **Respuesta**. Con **Obtener valor del diccionario**, lee **speech** y **status** de **Respuesta**, usando siempre el diccionario original.
 7. Añade **Si status es clarification**. En esa rama establece **Pregunta** al valor de **speech** y **Anterior** al valor de **reply_to** del diccionario **Respuesta**. El bucle vuelve a preguntar por voz. En **Si no**, usa **Leer texto** con **speech** y después **Detener este atajo**. Tras **Fin de repetición**, lee «Repite la petición en una frase más concreta».
-8. Para distribuirlo, abre **Detalles → Configuración → Añadir pregunta de importación** y vincula una pregunta a cada uno de los dos primeros campos Texto. Las preguntas piden la URL sin barra final y el token personal. Comprueba la personalización con **Personalizar atajo**. Usa una copia vacía antes de compartir. [Preguntas de importación](https://support.apple.com/guide/shortcuts/apdf330fd3a0/ios)
+8. Para distribuirlo, abre **Detalles → Configuración → Añadir pregunta de importación** y vincula la pregunta de la dirección al campo URL de la petición y la de la contraseña al primer Texto. La dirección debe terminar en /v1/commands. Comprueba la personalización con **Personalizar atajo**. Usa una copia vacía antes de compartir. [Preguntas de importación](https://support.apple.com/guide/shortcuts/apdf330fd3a0/ios)
 9. Para crear el enlace instalable abre el editor del atajo limpio, pulsa **Compartir → Copiar enlace de iCloud → Copiar enlace**. Prueba el enlace desde otra cuenta con su propia URL y token. [Instrucciones de Apple](https://support.apple.com/guide/shortcuts/apdf01f8c054/ios)

@@ -41,7 +41,7 @@ Puedes ensayar en un repositorio **privado** tuyo. En GitHub, crea un repositori
 ## 6. Instala el atajo
 
 1. Desde el iPhone abre el archivo firmado **Jarvis.shortcut** en Archivos y pulsa **Añadir atajo**. En GitHub puedes abrir el archivo y pulsar **Download raw file** para guardarlo. Si el distribuidor facilita un enlace de iCloud, ábrelo y pulsa **Obtener atajo**. [Archivo firmado](atajo/Jarvis.shortcut)
-2. Introduce la **URL base HTTPS** de tu Worker, sin /health, sin /v1/commands y sin barra final. En la segunda pregunta pega **ASSISTANT_TOKEN**. Si Atajos omite las preguntas, edita los dos primeros bloques **Texto** en ese orden.
+2. Pega la dirección HTTPS de tu Worker con `/v1/commands` al final. El botón «Preparar y copiar» de la guía pública lo añade por ti. En la segunda pregunta pega **ASSISTANT_TOKEN**. Si Atajos omite las preguntas, pega la dirección en **Obtener contenido de URL** y la contraseña en el primer bloque **Texto**.
 3. Para elegir otro nombre, mantén pulsado el atajo, selecciona **Renombrar** y escribe, por ejemplo, **Atlas**. La invocación será «Oye Siri, Atlas». En Ajustes configura Siri, idioma y **Permitir Siri con el dispositivo bloqueado**. [Ajustes de Siri](https://support.apple.com/guide/iphone/iphc28624b81abc/ios)
 
 ## 7. Prepara el panel y haz una captura

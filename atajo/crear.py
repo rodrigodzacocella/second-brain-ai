@@ -58,9 +58,9 @@ result = action("downloadurl", WFInput=token(endpoint), WFURL=token(endpoint), W
 def get(key):
     return action("getvalueforkey", WFInput=token(result), WFDictionaryKey=key, WFGetDictionaryValueType="Value")
 speech = get("speech")
-status = get("status")
+status = action("gettext", WFTextActionText=text(get("status")))
 branch = uid()
-action("conditional", WFInput=token(status), WFCondition=4, WFConditionalActionString="clarification",
+action("conditional", WFInput={"Type": "Variable", "Variable": token(status)}, WFCondition=4, WFConditionalActionString="clarification",
        GroupingIdentifier=branch, WFControlFlowMode=0)
 assign("Pregunta", speech)
 assign("Anterior", get("reply_to"))

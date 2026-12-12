@@ -59,7 +59,7 @@
   publishLink(
     'template',
     officialURL(config.plantillaNotion, [
-      'notion.so',
+      'app.notion.com', 'notion.so',
       'www.notion.so',
       '.notion.site',
       'notion.site',

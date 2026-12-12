@@ -30,8 +30,8 @@ Apple admite invocar un atajo por su nombre y documenta el desbloqueo para abrir
 
 ## Estado de la distribución
 
-Versión de revisión local. El atajo está firmado y el código incluye el inicializador del panel. La web estática se distribuye desde la carpeta docs. En GitHub Pages de proyecto, el botón de despliegue deduce la dirección pública del repositorio. [Preparar el enlace de Instagram](docs/INSTALACION-MOVIL.md). La guía incluye el ensayo privado antes de abrir la distribución. [Preparación y guion del vídeo](SETUP-CHECKLIST.md)
+Cada persona despliega el asistente en su propia cuenta de Cloudflare. [Guía para iPhone](https://acocella.me/guia-de-instalacion/)
 
-<!-- Al publicar, sustituir esta línea por el botón con la URL real. Véase SETUP-CHECKLIST.md. -->
+[![Crear mi servidor en Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rodrigodzacocella/second-brain-ai)
 
 [Plantilla y personalización](docs/NOTION.md) · [API, privacidad y pruebas](docs/TECNICA.md) · [Licencia MIT](LICENSE)

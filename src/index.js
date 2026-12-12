@@ -31,10 +31,11 @@ async function readBody(request) {
     raw += decoder.decode(value, { stream: true })
   }
   const b = JSON.parse(raw + decoder.decode())
+  if (typeof b?.text === 'string' && !b.text.trim())
+    throw new Problem('No he recibido texto. Vuelve a llamar a Jarvis y dime qué necesitas.')
   if (
     !id.test(b?.request_id) ||
     typeof b.text !== 'string' ||
-    !b.text.trim() ||
     b.text.length > 1800 ||
     (b.reply_to && !id.test(b.reply_to))
   )

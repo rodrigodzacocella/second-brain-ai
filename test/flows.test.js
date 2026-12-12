@@ -306,14 +306,14 @@ test('Validación de URL de página, propiedades, selección y fechas', () => {
 test('El adaptador del modelo fuerza herramienta y descarta respuestas incompletas', async (t) => {
   const call = t.mock.method(globalThis, 'fetch', async (_, opts) => {
     const data = JSON.parse(opts.body)
-    assert.equal(data.tool_choice.name, 'plan')
+    assert.equal(data.tool_choice, 'required')
     assert.equal(data.store, false)
     return Response.json({
       status: 'completed',
       output: [
         {
           type: 'function_call',
-          name: 'plan',
+          name: 'clarify',
           arguments: '{"question":"¿Qué fecha?"}',
         },
       ],
@@ -418,4 +418,13 @@ test('Un corte al guardar el diario conserva la respuesta de las escrituras veri
   assert.equal(r.status, 'partial')
   assert.equal(r.results[0].ok, true)
   assert.equal(records('Tareas').length, 1)
+})
+
+test('La consulta de pendientes incluye en progreso y se resuelve sin pedir confirmación', async () => {
+  const model = new Model({})
+  const plan = await model.plan({
+    question: '¿Qué tareas tengo pendientes?',
+    catalog: [{ name: 'Tareas', fields: { Estado: ['Pendiente', 'En progreso', 'Completada'] } }],
+  })
+  assert.deepEqual(plan.actions, [{ op: 'query', section: 'Tareas', exclude: { Estado: 'Completada' } }])
 })

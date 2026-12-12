@@ -76,6 +76,12 @@ export class Model {
     return result.output
   }
   async plan(input) {
+    const pendingTasks = /^¿?(?:qué tareas tengo pendientes|cuáles son mis tareas pendientes|léeme mis tareas pendientes)[?.!]?$/iu
+    if (pendingTasks.test(input.question?.trim()) && input.catalog?.some(s =>
+      s.name === 'Tareas' && Array.isArray(s.fields.Estado) && s.fields.Estado.includes('Completada')
+    )) {
+      return { actions: [{ op: 'query', section: 'Tareas', exclude: { Estado: 'Completada' } }] }
+    }
     const output = await this.request({
       instructions,
       input: JSON.stringify(input),
@@ -83,26 +89,33 @@ export class Model {
         {
           type: 'function',
           name: 'plan',
-          description: 'Proponer acciones para el backend',
+          description: 'Ejecuta consultas claras directamente y propone los cambios solicitados.',
           strict: false,
           parameters: {
             type: 'object',
             properties: {
-              question: str,
               actions: { type: 'array', items: action },
             },
+            required: ['actions'],
             additionalProperties: false,
           },
         },
+        {
+          type: 'function',
+          name: 'clarify',
+          description: 'Solo si falta un dato indispensable, pregunta concretamente por ese dato. No repitas la petición ni pidas confirmar consultas.',
+          parameters: { type: 'object', properties: { question: str }, required: ['question'], additionalProperties: false },
+        },
       ],
-      tool_choice: { type: 'function', name: 'plan' },
+      tool_choice: 'required',
       parallel_tool_calls: false,
     })
     const call = output.find(
-      (x) => x.type === 'function_call' && x.name === 'plan',
+      (x) => x.type === 'function_call' && ['plan', 'clarify'].includes(x.name),
     )
     if (!call) throw new Problem('Repite la instrucción con más detalle.')
-    return JSON.parse(call.arguments)
+    const args = JSON.parse(call.arguments)
+    return call.name === 'clarify' ? { question: args.question } : { actions: args.actions }
   }
   async answer(question, rows, more, language) {
     const output = await this.request({

@@ -1,5 +1,7 @@
 # Instalar tu segundo cerebro
 
+**Desde el iPhone, sigue la [instalación guiada](docs/index.html).** Los enlaces te llevan a tus propias cuentas. Puedes completar la ruta prevista en Safari, con tus credenciales y la facturación de la API de OpenAI. ChatGPT Work es una opción de acompañamiento para quienes ya tienen acceso.
+
 Necesitas un iPhone con Siri y Atajos, acceso a internet y cuentas personales de Notion, OpenAI Platform, GitHub y Cloudflare. Puedes hacer los primeros pasos desde un ordenador. Prepara un gestor de contraseñas para guardar tres valores. Una **clave** o **token** es una contraseña para comunicar servicios. El **backend** es el pequeño programa que se ejecuta en tu cuenta de Cloudflare. Sus ajustes se llaman **variables de entorno**.
 
 ## 1. Prepara una página privada
@@ -10,7 +12,7 @@ Necesitas un iPhone con Siri y Atajos, acceso a internet y cuentas personales de
 
 ## 2. Dale permiso al asistente en Notion
 
-1. Abre el portal de integraciones con la misma cuenta que creó la página. Elige **Nueva integración** o **New connection**, asígnale el nombre **Mi segundo cerebro**, selecciona tu espacio y el tipo **Internal**. [Portal de Notion](https://www.notion.so/my-integrations)
+1. Abre el portal de integraciones con la misma cuenta que creó la página. Elige **Nueva integración** o **New connection** en tu espacio y elige **API token**. Asígnale el nombre **Mi segundo cerebro**. [Portal de Notion](https://app.notion.com/developers/connections)
 2. En **Capabilities**, activa lectura, inserción y actualización de contenido. Deja desactivados comentarios y acceso a información de usuarios. Copia el secreto de la integración interna y guárdalo como **NOTION_TOKEN**.
 3. En **Access / Acceso** selecciona la página privada **Segundo cerebro**. También puedes abrir la página, pulsar **··· → Conexiones → Añadir conexión** y elegir **Mi segundo cerebro**. Sus bases hijas heredarán el acceso. [Permisos de conexiones](https://developers.notion.com/reference/capabilities)
 
@@ -27,7 +29,7 @@ En tu gestor de contraseñas crea una entrada llamada **Segundo cerebro · acces
 ## 5. Despliega tu servidor
 
 1. Abre una cuenta gratuita de GitHub y otra de Cloudflare, o inicia sesión. Verifica los correos que te pidan. Cloudflare anuncia Workers Free sin tarjeta y proporciona un dominio gratuito. [GitHub](https://github.com/signup) · [Cloudflare](https://dash.cloudflare.com/sign-up) · [Workers Free](https://www.cloudflare.com/products/workers/)
-2. En la distribución pública, pulsa **Deploy to Cloudflare** en el README. Conecta tu GitHub, autoriza acceso a la copia del proyecto y revisa la cuenta de destino. Cloudflare crea el repositorio en tu cuenta y prepara el servidor. El enlace se completa cuando el mantenedor conoce la dirección pública. [Funcionamiento del botón](https://developers.cloudflare.com/workers/platform/deploy-buttons/)
+2. En la distribución pública, pulsa **Desplegar en mi Cloudflare** en el paso 3 de la guía móvil. Conecta tu GitHub, autoriza acceso a la copia del proyecto y revisa la cuenta de destino. Cloudflare crea el repositorio en tu cuenta y prepara el servidor. El enlace se completa cuando el mantenedor conoce la dirección pública. [Funcionamiento del botón](https://developers.cloudflare.com/workers/platform/deploy-buttons/)
 3. En los campos secretos pega **NOTION_TOKEN**, **OPENAI_API_KEY** y **ASSISTANT_TOKEN**. Elige tu zona horaria si difiere de Madrid. Mantén los demás valores iniciales. Pulsa **Create and deploy**. Si la pantalla omite los secretos, ve al Worker que acaba de crearse, **Settings → Variables and Secrets → Add → Secret**, introduce cada nombre y valor y pulsa **Deploy**.
 4. Abre **Workers & Pages → tu Worker → Settings → Domains & Routes**. Copia la dirección HTTPS que termina en **workers.dev**, sin barra al final. Si Cloudflare te pide elegir tu subdominio personal, escribe un nombre disponible y guarda.
 5. Pega esa dirección en el navegador y añade **/health** al final. Deberías ver `{"status":"ok"}`. Esto comprueba el servidor. La orden del paso 7 comprobará Notion y la captura siguiente comprobará OpenAI.

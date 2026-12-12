@@ -2,7 +2,7 @@
 
 Convierte «Oye Siri, Jarvis» en una forma de trabajar con tu Notion. Puedes apuntar una tarea mientras cocinas, corregir la última serie durante un entrenamiento o recuperar una idea mientras caminas. Cada persona instala su propia copia y controla su acceso y su facturación.
 
-**[Instalar paso a paso](INSTALLATION.md)** · **[Descargar el atajo firmado](atajo/Jarvis.shortcut)** · **[Resolver un problema](TROUBLESHOOTING.md)**
+**[Instalar desde mi iPhone](docs/index.html)** · **[Guía detallada](INSTALLATION.md)** · **[Descargar el atajo firmado](atajo/Jarvis.shortcut)** · **[Resolver un problema](TROUBLESHOOTING.md)**
 
 ## Qué puedes decir
 
@@ -30,7 +30,7 @@ Apple admite invocar un atajo por su nombre y documenta el desbloqueo para abrir
 
 ## Estado de la distribución
 
-Versión de revisión local. El atajo está firmado y el código incluye el inicializador del panel. Para una primera instalación pública, el mantenedor debe activar el enlace de despliegue con la dirección definitiva del repositorio. La guía incluye el ensayo privado antes de abrir la distribución. [Preparación y guion del vídeo](SETUP-CHECKLIST.md)
+Versión de revisión local. El atajo está firmado y el código incluye el inicializador del panel. La web estática se distribuye desde la carpeta docs. En GitHub Pages de proyecto, el botón de despliegue deduce la dirección pública del repositorio. [Preparar el enlace de Instagram](docs/INSTALACION-MOVIL.md). La guía incluye el ensayo privado antes de abrir la distribución. [Preparación y guion del vídeo](SETUP-CHECKLIST.md)
 
 <!-- Al publicar, sustituir esta línea por el botón con la URL real. Véase SETUP-CHECKLIST.md. -->
 

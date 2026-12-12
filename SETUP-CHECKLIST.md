@@ -24,6 +24,8 @@
 
 ## Checklist del mantenedor
 
+- [ ] Seguir la [guía de publicación móvil](docs/INSTALACION-MOVIL.md), configurar Pages y comprobar el recorrido desde el enlace de Instagram en Safari físico.
+
 - [ ] Ensayar primero con cuentas propias, un proyecto OpenAI dedicado, saldo limitado y una página vacía. Seguir INSTALLATION.md en orden y cronometrar una instalación nueva. Anotar por separado verificaciones del proveedor y pasos de usuario.
 - [ ] Revisar el archivo firmado en el editor de Apple y comprobar sus preguntas de importación. Verificar que la primera captura, una aclaración, una cancelación y un fallo de red tienen una salida comprensible.
 - [ ] Probar los ejemplos de usuario con el modelo real. Medir llamadas, tokens y latencia de al menos una captura en frío, una en caliente, una consulta y una petición mixta.

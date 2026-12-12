@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Instala tu asistente de voz personal con Notion, OpenAI, Cloudflare y Siri desde tu iPhone.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="guia/guia.css">
+  <script defer src="guia/enlaces.js"></script>
+  <script defer src="guia/guia.js"></script>
+  <title>Second Brain AI · Instalar en iPhone</title>
+</head>
+<body>
+<a class="skip" href="#instalacion">Ir a la instalación</a>
+<div class="page">
+<header>
+  <a class="brand" href="#inicio" aria-label="Second Brain AI, inicio"><i class="book" aria-hidden="true"></i>Second Brain <b>AI</b></a>
+  <nav aria-label="Principal"><a href="#instalacion">Instalación</a><a href="#ayuda">Ayuda <span aria-hidden="true">↘</span></a></nav>
+</header>
+<main id="inicio">
+  <p id="instagram" class="notice" hidden><strong>Abre esta guía en Safari.</strong> En Instagram, toca el menú del enlace y elige «Abrir en navegador externo». Si no aparece, copia el enlace y ábrelo en Safari. Así podrás volver tras cada permiso.</p>
+  <section class="hero" aria-labelledby="titular">
+    <div class="intro">
+      <p class="eyebrow"><span class="rule"></span> Guía para iPhone</p>
+      <h1 id="titular">Tu segundo cerebro,<br><em>en tu iPhone.</em></h1>
+      <p class="lead">Habla con Siri para guardar una idea, apuntar una tarea o recordar lo que anotaste en Notion.</p>
+      <a class="primary" id="start" href="#notion">Empezar instalación <span aria-hidden="true">↓</span></a>
+      <p class="caption">4 pasos · Sin ordenador ni terminal</p>
+    </div>
+    <figure class="specimen" aria-label="Ejemplo de una ficha de tarea creada al decirle a Siri que mañana tienes que llamar a Carlos.">
+      <div class="card-scene" aria-hidden="true">
+        <div class="sheet back"><i>Notas</i></div><div class="sheet middle"><i>Ideas</i></div>
+        <div class="sheet front"><i>Tareas</i><div class="cardtop"><span>Segundo cerebro</span><span class="minibook">▤</span></div>
+          <div class="cardtitle">Llamar a Carlos</div><div class="carddate"><b></b> Mañana</div><div class="pencil"></div>
+        </div>
+      </div>
+      <figcaption><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>«Oye Siri, mañana tengo que llamar a Carlos»</span></figcaption>
+    </figure>
+  </section>
+  <section class="guide" id="instalacion" aria-labelledby="guia-titulo">
+    <aside class="guide-index">
+      <p class="eyebrow"><span class="rule"></span> Paso a paso</p>
+      <h2 id="guia-titulo">La instalación</h2>
+      <p>Necesitarás Notion, OpenAI, Cloudflare y una cuenta gratuita de GitHub o GitLab. Con los planes gratuitos de Notion y Cloudflare, el coste previsto es el uso de la API de OpenAI. Puedes seguir la guía sin suscribirte a ChatGPT.</p>
+      <div class="progress-box" hidden><label for="progress" id="count">0 de 4 pasos hechos</label><progress id="progress" value="0" max="4"></progress></div>
+      <details class="minor"><summary>¿Vienes de Instagram?</summary><p>En el menú del enlace, elige <strong>Abrir en Safari</strong> o <strong>Abrir en navegador externo</strong>. Si no aparece, copia el enlace y ábrelo en Safari. Conserva esta pestaña para volver tras cada autorización.</p></details>
+    </aside>
+    <div class="steps">
+      <noscript><p class="notice">Puedes leer los cuatro pasos. Activa JavaScript en Safari para guardar tu progreso y habilitar el botón de despliegue de la edición publicada.</p></noscript>
+      <details class="step" id="notion" open>
+        <summary><span class="num">01</span><span><small>Notion</small><strong>Conecta tu plantilla</strong></span><i class="toggle"></i></summary>
+        <div class="step-body">
+          <ol>
+            <li>Abre tu copia privada de la plantilla y llama a la página principal <b>Segundo cerebro</b>. Si empiezas de cero, crea una página privada con ese nombre. El asistente preparará sus secciones.<a id="template" hidden>Duplicar la plantilla ↗</a></li>
+            <li>Como propietario de tu espacio, abre el portal de Notion. En <b>New connection</b>, elige <b>API token</b> y llámala «Mi segundo cerebro». En <b>Configuration</b>, activa los permisos de leer, insertar y actualizar contenido.<a class="external" href="https://app.notion.com/developers/connections" target="_blank" rel="noopener noreferrer">Abrir el portal de Notion ↗</a></li>
+            <li>En <b>Content access → Edit access</b>, elige únicamente la página «Segundo cerebro». En <b>Configuration</b>, copia el secreto de la conexión y guárdalo en tu gestor de contraseñas con el nombre <code>NOTION_TOKEN</code>.</li>
+          </ol>
+          <button class="done" hidden>Ya conecté mi plantilla <span>→</span></button>
+        </div>
+      </details>
+      <details class="step" id="openai">
+        <summary><span class="num">02</span><span><small>OpenAI</small><strong>Activa la inteligencia</strong></span><i class="toggle"></i></summary>
+        <div class="step-body">
+          <ol><li>Entra en la plataforma de OpenAI con tu cuenta. En <b>Billing</b>, añade un método de pago o saldo para las peticiones del asistente. Puedes desactivar la recarga automática.</li>
+          <li>En <b>API keys</b>, elige tu proyecto y pulsa <b>Create new secret key</b>. Guarda la clave en tu gestor como <code>OPENAI_API_KEY</code>. Se muestra al crearla.</li>
+          <li>En los límites del proyecto configura una alerta de gasto. Activa un límite efectivo si tu cuenta ofrece esa opción.</li></ol>
+          <div class="links"><a class="external" href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noopener noreferrer">Abrir facturación ↗</a><a class="external" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Crear mi clave ↗</a></div>
+          <button class="done" hidden>Ya guardé mi clave <span>→</span></button>
+        </div>
+      </details>
+      <details class="step" id="cloudflare">
+        <summary><span class="num">03</span><span><small>Cloudflare</small><strong>Crea tu servidor personal</strong></span><i class="toggle"></i></summary>
+        <div class="step-body">
+          <ol>
+            <li>Genera una contraseña aleatoria de 40 caracteres en tu gestor. Guárdala como <code>ASSISTANT_TOKEN</code>. También puedes generar una aquí y pegarla enseguida en tu gestor. La necesitarás de nuevo al instalar Siri.<button id="generate" class="inline-button" hidden>Generar y copiar un token nuevo</button><span class="feedback" id="token-note" role="status"></span></li>
+            <li>Abre el despliegue, entra en <b>tu cuenta gratuita de Cloudflare</b> y autoriza a Cloudflare a crear una copia en tu GitHub o GitLab. El asistente de Cloudflare prepara el código y los recursos.<a id="deploy" class="external" hidden>Desplegar en mi Cloudflare ↗</a>
+          <p id="release-note" class="notice">El botón se habilita en la edición publicada cuando se conoce el repositorio de distribución. Si ya tienes un servidor desplegado, comprueba su dirección y continúa.</p></li>
+            <li>Pega los tres valores guardados en los campos secretos del mismo nombre. Revisa <code>TIMEZONE</code> (por ejemplo, Europe/Madrid) y pulsa <b>Create and deploy</b>. Si faltan campos, abre el Worker creado y ve a <b>Settings → Variables and Secrets → Add → Secret</b>. Añade los tres y pulsa <b>Deploy</b>.</li>
+            <li>En <b>Settings → Domains &amp; Routes</b>, copia la dirección HTTPS que termina en <code>workers.dev</code>. Guárdala como «URL del asistente». Ábrela en otra pestaña añadiendo <code>/health</code> al final. Verás <code>{"status":"ok"}</code> cuando el servidor responda.</li>
+          </ol>
+          <button class="done" hidden>Mi servidor responde <span>→</span></button>
+        </div>
+      </details>
+      <details class="step" id="siri">
+        <summary><span class="num">04</span><span><small>Siri y Atajos</small><strong>Haz tu primera captura</strong></span><i class="toggle"></i></summary>
+        <div class="step-body">
+          <ol><li>Abre el atajo <b>Jarvis</b> y pulsa <b>Añadir atajo</b>. Si Safari descarga el archivo, ve a <b>Archivos → Descargas</b> y tócalo.<a class="external" id="shortcut" href="guia/Jarvis.shortcut" download="Jarvis.shortcut">Descargar el atajo firmado ↓</a></li>
+          <li>Introduce tu <b>URL del asistente</b> sin barra final ni <code>/health</code>, y después tu <code>ASSISTANT_TOKEN</code>. Si no aparecen las preguntas, edita los dos primeros bloques Texto. Puedes renombrar el atajo para invocarlo con otro nombre.</li>
+          <li>Con el iPhone desbloqueado, di <b>«Oye Siri, Jarvis»</b>. Cuando pregunte qué necesitas, di <b>«Preparar mi panel»</b>. Autoriza el acceso a tu propio dominio.</li>
+          <li>Vuelve a invocarlo y di <b>«Apunta que mañana tengo que llamar a Carlos»</b>. Abre Tareas en Notion y comprueba el título y el plazo. Después pregunta a Siri qué tienes pendiente mañana.</li></ol>
+          <button class="done" hidden>He visto mi tarea en Notion <span>✓</span></button>
+        </div>
+      </details>
+      <div id="finished" hidden role="status"><h3>Tu primera tarea ya está en Notion.</h3><p>Para consultar lo que guardaste, vuelve a invocar a Siri con el nombre de tu atajo.</p></div>
+    </div>
+  </section>
+  <section class="help" id="ayuda" aria-labelledby="ayuda-titulo">
+    <h2 id="ayuda-titulo">Si necesitas ayuda</h2>
+    <div>
+      <details class="minor"><summary>Safari no muestra un botón o pierdo la pestaña</summary><p>Abre el menú de página de Safari y elige «Solicitar sitio web de escritorio» si está disponible. Si vuelves desde Notion o Atajos, cambia a la pestaña original. La guía recuerda en este navegador los pasos que marques. En navegación privada el progreso puede desaparecer al cerrar las pestañas.</p></details>
+      <details class="minor"><summary>El servidor funciona, pero la tarea no aparece</summary><p>La ruta /health solo comprueba que el servidor responde. Revisa el saldo de OpenAI, el acceso de la conexión a tu página privada y los tres secretos en Cloudflare. Si se cortó la conexión, busca primero la tarea en Notion antes de repetirla.</p></details>
+      <details class="minor"><summary>Quiero probarlo con el iPhone bloqueado</summary><p>En Ajustes de Siri activa «Permitir Siri con el dispositivo bloqueado». Concede los permisos iniciales con el teléfono desbloqueado. Después prueba una tarea distinta con los auriculares conectados y el móvil en el bolsillo. El resultado depende de la versión de iOS, los permisos y el dispositivo.</p></details>
+      <details class="minor"><summary>Prefiero que me acompañe ChatGPT Work</summary><p>Si tu cuenta ya incluye Work, abre ChatGPT, selecciona Work e inicia una conversación con este texto. Completa tú los pagos, permisos y claves en las páginas oficiales.</p><blockquote id="prompt">Guíame desde mi iPhone para instalar Second Brain AI. Pregúntame en qué paso estoy y dame una sola acción cada vez. Uso una conexión interna de Notion, mi clave de la API de OpenAI, mi propio Worker de Cloudflare y el atajo Jarvis. No me pidas claves, contraseñas ni capturas con datos privados.</blockquote><div class="links"><button class="inline-button" id="copy-prompt" hidden>Copiar instrucciones</button><a class="external" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir ChatGPT ↗</a></div><span class="feedback" id="prompt-note" role="status"></span></details>
+      <details class="minor"><summary>Qué guarda esta guía</summary><p>Solo guarda en tu navegador qué pasos has marcado. Tus claves se introducen directamente en Notion, OpenAI, Cloudflare o Atajos. Si generas un token, se copia al portapapeles de tu dispositivo. Puedes borrar el progreso con el botón de esta sección. Esta página estática carece de formularios, analítica y cuentas de usuario. El alojamiento y los proveedores tienen sus propias políticas.</p><button id="reset" class="inline-button" hidden>Borrar mi progreso</button><span class="feedback" id="reset-note" role="status"></span></details>
+    </div>
+  </section>
+</main>
+<footer><span class="brand"><i class="book" aria-hidden="true"></i>Second Brain <b>AI</b></span><a href="#inicio">Volver arriba ↑</a></footer>
+</div>
+</body></html>

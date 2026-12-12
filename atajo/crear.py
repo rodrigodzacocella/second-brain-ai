@@ -49,7 +49,8 @@ action("repeat.count", GroupingIdentifier=group, WFControlFlowMode=0, WFRepeatCo
 instruction = action("ask", WFAskActionPrompt=text(var("Pregunta")), WFInputType="Text")
 first = action("number.random", WFRandomNumberMinimum=10000000, WFRandomNumberMaximum=99999999)
 second = action("number.random", WFRandomNumberMinimum=10000000, WFRandomNumberMaximum=99999999)
-result = action("downloadurl", WFURL=text(url, "/v1/commands"), WFHTTPMethod="POST",
+endpoint = action("url", WFURLActionURL=text(url, "/v1/commands"))
+result = action("downloadurl", WFInput=token(endpoint), WFURL=token(endpoint), WFHTTPMethod="POST",
                 WFHTTPHeaders=dictionary([("Authorization", text("Bearer ", secret))]),
                 WFHTTPBodyType="JSON", WFJSONValues=dictionary([
                     ("text", text(instruction)), ("request_id", text("siri-", first, "-", second)),
@@ -72,7 +73,7 @@ action("speaktext", WFText="Repite la petición en una frase más concreta.")
 
 installation = [
     dict(ActionIndex=i, ParameterKey="WFTextActionText", Category="Parameter", Text=prompt, DefaultValue="")
-    for i, prompt in enumerate(["URL HTTPS de tu Worker (sin barra final)", "Token personal del asistente"])
+    for i, prompt in enumerate(["Pega la dirección completa de Jarvis: empieza por https:// y termina en .workers.dev", "Pega la contraseña de Jarvis que guardaste como ASSISTANT_TOKEN"])
 ]
 workflow = dict(WFWorkflowClientVersion="3030.0.4", WFWorkflowMinimumClientVersion=900,
                 WFWorkflowIcon=dict(WFWorkflowIconStartColor=4282601983, WFWorkflowIconGlyphNumber=61440),

@@ -29,7 +29,7 @@ La vía corta es abrir el archivo firmado. Para reconstruirlo en el editor de At
 2. Con **Texto** y **Establecer variable**, asigna «¿Qué necesitas?» a **Pregunta** y texto vacío a **Anterior**.
 3. Añade **Repetir 4 veces**. Dentro añade **Solicitar entrada** de tipo Texto. Como pregunta usa la variable **Pregunta**. Renombra la salida **Instrucción**.
 4. Añade dos acciones **Número aleatorio**, cada una entre 10000000 y 99999999. Crea un **Texto** con `siri-`, la primera salida, un guion y la segunda salida. Debe quedar, por ejemplo, `siri-12345678-98765432`. Nombra la salida **Petición**.
-5. Añade **Obtener contenido de URL** con la variable **Servidor** seguida de `/v1/commands`. En **Mostrar más** elige método **POST**. En cabeceras agrega **Authorization** con valor **Bearer** seguido de un espacio y la variable **Token**. En **Cuerpo de la solicitud → JSON** añade tres campos de tipo Texto.
+5. Añade la acción **URL** y coloca dentro la variable **Servidor** seguida de `/v1/commands`. Justo debajo añade **Obtener contenido de URL** y selecciona la salida de la acción **URL** como dirección. En **Mostrar más** elige método **POST**. En cabeceras agrega **Authorization** con valor **Bearer** seguido de un espacio y la variable **Token**. En **Cuerpo de la solicitud → JSON** añade tres campos de tipo Texto.
 
    | Campo | Valor |
    |---|---|
